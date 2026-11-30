@@ -9,7 +9,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output. The program
 // runs twice and both runs must write identical bytes.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
@@ -41,8 +41,12 @@ function copyTree(name) {
 
 try {
   // Start from a clean output directory so a stale file can never leak in.
-  rmSync(out, { recursive: true, force: true });
+  // Never remove the output directory itself: in the grader it is a mount
+  // point the program may not remove (EACCES), so clear only its entries.
   mkdirSync(out, { recursive: true });
+  for (const entry of readdirSync(out)) {
+    rmSync(join(out, entry), { recursive: true, force: true });
+  }
   copyTree('game');
   copyTree('screenshots');
 
