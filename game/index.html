@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Clash — Two-Player Fighting Game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff7a1a' d='M16 2c2 6-4 9-4 15a8 8 0 0 0 16 0c0-4-2-6-3-8-1 2-2 3-3 3 1-4-1-8-6-10z'/%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0; padding: 0; background: #0d0817; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Trebuchet MS", sans-serif;
+  }
+  #wrap { width: min(1280px, 100vw, calc(100vh * 16 / 9)); }
+  canvas {
+    display: block; width: 100%; height: auto; background: #1a1033;
+    image-rendering: auto; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="Ember Clash fighting game"></canvas>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
